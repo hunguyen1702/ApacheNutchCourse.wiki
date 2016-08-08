@@ -61,3 +61,98 @@ testuser
 
 # Configure & Run Nutch
 
+###### 1. Edit `$NUTCH_HOME/conf/nutch-site.xml` file:
+
+```
+<configuration>
+ <property>
+    <name>http.agent.name</name>
+    <value>Spider</value>
+  </property>
+  <property>
+    <name>storage.data.store.class</name>
+    <value>org.apache.gora.hbase.store.HBaseStore</value>
+    <description>Default class for storing data</description>
+  </property>
+  <property>
+    <name>plugin.includes</name>
+    <value>protocol-httpclient|urlfilter-regex|parse-(text|tika|js)|index-(basic|anchor)|query-(basic|site|url)|response-(json|xml)|summary-basic|scoring-opic|urlnormalizer-(pass|regex|basic)</value>
+  </property>
+  <property>
+    <name>db.ignore.external.links</name>
+    <value>true</value>
+  </property>
+  <property>
+    <name>parser.character.encoding.default</name>
+    <value>utf-8</value>
+  </property>
+  <property>
+    <name>http.content.limit</name>
+    <value>6553600</value>
+  </property>
+</configuration>
+```
+
+###### 2. Edit `$NUTCH_HOME/conf/gora.properties` file:
+
+Add this line to it:
+
+```
+gora.datastore.default=org.apache.gora.hbase.store.HBaseStore
+```
+
+###### 3. Edit `$NUTCH_HOME/conf/hbase-site.xml` file:
+
+```
+<configuration>
+  <property>
+    <name>hbase.rootdir</name>
+    <value>file:///home/testuser/hbase</value>
+  </property>
+  <property>
+    <name>hbase.cluster.distributed</name>
+    <value>false</value>
+  </property>
+  <property>
+    <name>hbase.zookeeper.quorum</name>
+    <value>hunguyen</value>
+  </property>
+</configuration>
+```
+
+###### 4. Edit `$NUTCH_HOME/ivy/ivy.xml` file:
+
+Add these lines to it:
+
+```
+    <dependency org="org.apache.gora" name="gora-hbase" rev="0.6.1" conf="*->default" />
+    <dependency org="org.apache.hbase" name="hbase-common" rev="0.98.8-hadoop2" conf="*->default" />
+```
+
+###### 5. Build Nutch:
+
+```
+ant eclipse -verbose
+ant runtime
+```
+
+###### 6. Create `seed` URLs:
+
+```
+mkdir urls
+cd urls
+vim seed.txt
+```
+
+Add some URLs to `seed.txt` file
+
+###### 7. Run Nutch:
+
+```
+./nutch inject file:///path/to/your/seed/urls/folder
+./nutch generate -topN 10
+./nutch fetch -all
+./nutch parse -all
+./nutch updatedb -all
+./nutch index -all
+```
