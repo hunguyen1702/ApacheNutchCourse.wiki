@@ -2,6 +2,7 @@
 
 - [Nutch 2.3.1](http://www.apache.org/dyn/closer.cgi/nutch/)
 - [HBase 0.98.8-hadoop2](http://archive.apache.org/dist/hbase/hbase-0.98.8/hbase-0.98.8-hadoop2-bin.tar.gz)
+- [Elasticsearch 1.7](https://hub.docker.com/_/elasticsearch/)
 
 # Configure & Run HBase
 
@@ -149,15 +150,82 @@ Add some URLs to `seed.txt` file
 ###### 7. Run Nutch:
 
 ```
+cd $NUTCH_HOME/runtime/local/bin
 ./nutch inject file:///path/to/your/seed/urls/folder
 ./nutch generate -topN 10
 ./nutch fetch -all
 ./nutch parse -all
 ./nutch updatedb -all
-./nutch index -all
 ```
 
 # Nutch with Elasticsearch
+
+###### 1. Change the configuration of `$NUTCH_HOME/conf/nutch-site.xml` file to:
+
+```
+<configuration>
+ <property>
+    <name>http.agent.name</name>
+    <value>Spider</value>
+  </property>
+  <property>
+    <name>storage.data.store.class</name>
+    <value>org.apache.gora.hbase.store.HBaseStore</value>
+    <description>Default class for storing data</description>
+  </property>
+  <property>
+    <name>plugin.includes</name>
+    <value>protocol-httpclient|urlfilter-regex|parse-(text|tika|js)|index-(basic|anchor)|query-(basic|site|url)|response-(json|xml)|summary-basic|scoring-opic|urlnormalizer-(pass|regex|basic)|indexer-elastic</value>
+  </property>
+  <property>
+    <name>db.ignore.external.links</name>
+    <value>true</value>
+  </property>
+   <property>
+    <name>elastic.host</name>
+    <value>elasticsearch</value>
+  </property>
+  <property>
+    <name>elastic.port</name>
+    <value>9300</value>
+  </property>
+  <property>
+    <name>elastic.cluster</name>
+    <value>elasticsearch</value>
+  </property>
+  <property>
+    <name>elastic.index</name>
+    <value>webpage</value>
+  </property>
+  <property>
+    <name>parser.character.encoding.default</name>
+    <value>utf-8</value>
+  </property>
+  <property>
+    <name>http.content.limit</name>
+    <value>6553600</value>
+  </property>
+    <property>
+    <name>elastic.max.bulk.docs</name>
+    <value>250</value>
+    <description>Maximum size of the bulk in number of documents.</description>
+  </property>
+  <property>
+    <name>elastic.max.bulk.size</name>
+    <value>2500500</value>
+    <description>Maximum size of the bulk in bytes.</description>
+  </property>
+</configuration>
+```
+
+###### 2. Run Elasticsearch (running elasticsearch with docker images version 1.7.5 is stable)
+
+###### 3. Index data to Elasticsearch
+
+```
+cd $NUTCH_HOME/runtime/local/bin
+./nutch index -all
+```
 
 # How to import Nutch project to IntelliJ
 
