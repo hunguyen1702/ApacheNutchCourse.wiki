@@ -157,6 +157,8 @@ Add some URLs to `seed.txt` file
 ./nutch index -all
 ```
 
+# Nutch with Elasticsearch
+
 # How to import Nutch project to IntelliJ
 
 ###### 1. Open IntelliJ
