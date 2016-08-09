@@ -156,3 +156,16 @@ Add some URLs to `seed.txt` file
 ./nutch updatedb -all
 ./nutch index -all
 ```
+
+# How to import Nutch project to IntelliJ
+
+###### 1. Open IntelliJ
+
+###### 2. Choose `Import Project` -> Choose Nutch folder
+
+###### 3. Choose `Type` is `Eclipse`
+
+###### 4. Choose  `File --> Project Structure`
+
+###### 5. Choose `Libraries --> + --> Java`. Select all libs in `build/lib` folder --> `OK` --> `OK`
+
