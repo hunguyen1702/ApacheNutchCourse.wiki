@@ -239,3 +239,20 @@ cd $NUTCH_HOME/runtime/local/bin
 
 ###### 5. Choose `Libraries --> + --> Java`. Select all libs in `build/lib` folder --> `OK` --> `OK`
 
+# Writing Nutch Plugin
+
+In writing a plugin, you're actually providing one or more *extensions* of the existing *extension-points*. 
+
+- The core Nutch *extension-points* are themselves defined in a plugin, the NutchExtensionPoints plugin (`$NUTCH_HOME/src/plugin/nutch-extensionpoints/plugin.xml`). 
+
+- Each *extension-point* defines an interface that must be implemented by the extension.
+
+Each plugin source directory contains:
+
+- A plugin.xml file that tells Nutch about the plugin.
+- A build.xml file that tells ant how to build the plugin.
+- A ivy.xml file that describes any dependencies required by the plugin. These are subsequently managed by Apache Ivy.
+- The source code of the plugin.
+
+
+
