@@ -239,6 +239,8 @@ cd $NUTCH_HOME/runtime/local/bin
 
 ###### 5. Choose `Libraries --> + --> Java`. Select all libs in `build/lib` folder --> `OK` --> `OK`
 
+###### 6. In `Project Structure` settings. Choose `Modules --> Paths --> Inherit project compile output path --> OK`
+
 # Writing Nutch Plugin
 
 In writing a plugin, you're actually providing one or more *extensions* of the existing *extension-points*. 
@@ -253,6 +255,19 @@ Each plugin source directory contains:
 - A build.xml file that tells ant how to build the plugin.
 - A ivy.xml file that describes any dependencies required by the plugin. These are subsequently managed by Apache Ivy.
 - The source code of the plugin.
+
+**Note**:
+
+- *Configure `nutch-site.xml` in `$NUTCH_HOME/out/production/{project-name}` like in `$NUTCH_HOME/conf/nutch-site.xml` file*
+- *Configure `gora.properties` in `$NUTCH_HOME/out/production/{project-name}` the data store you want to use. One of the following choice*
+
+```
+org.apache.gora.hbase.store.HBaseStore
+org.apache.gora.cassandra.store.CassandraStore
+org.apache.gora.accumulo.store.AccumuloStore
+org.apache.gora.avro.store.AvroStore
+org.apache.gora.avro.store.DataFileAvroStore
+```
 
 
 
