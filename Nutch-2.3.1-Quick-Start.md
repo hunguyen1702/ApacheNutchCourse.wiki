@@ -269,5 +269,9 @@ org.apache.gora.avro.store.AvroStore
 org.apache.gora.avro.store.DataFileAvroStore
 ```
 
+### References
 
-
+- [Nutch Wiki](http://wiki.apache.org/nutch/#Tutorials)
+- [Nutch Plugin Tutorial](https://florianhartl.com/nutch-plugin-tutorial.html)
+- [About Nutch Plugin](http://wiki.apache.org/nutch/AboutPlugins)
+- [Run Nutch in Eclipse](https://wiki.apache.org/nutch/RunNutchInEclipse)
