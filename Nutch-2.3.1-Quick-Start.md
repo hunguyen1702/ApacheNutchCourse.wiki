@@ -281,6 +281,8 @@ org.apache.gora.avro.store.DataFileAvroStore
   </property>
 ```
 
+- *Replace configurations in `$NUTCH_HOME/conf/log4j.properties` to `log4j.properties` in `out` folder for logging to file when you dev Nutch with IntelliJ*
+
 - **All your hostname must define with a ip address**
 
 ### References
