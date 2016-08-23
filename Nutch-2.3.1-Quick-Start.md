@@ -272,7 +272,7 @@ org.apache.gora.avro.store.DataFileAvroStore
 - *Define `plugin` folder location in `nutch-site.xml` in `$NUTCH_HOME/out/production/{project-name}`*. Example
 
 ```
-<property>
+  <property>
     <name>plugin.folders</name>
     <value>your/plugin/folder</value>
     <description>Directories where nutch plugins are located.  Each
@@ -280,6 +280,8 @@ org.apache.gora.avro.store.DataFileAvroStore
       as is.  If relative, it is searched for on the classpath.</description>
   </property>
 ```
+
+- **All your hostname must define with a ip address**
 
 ### References
 
