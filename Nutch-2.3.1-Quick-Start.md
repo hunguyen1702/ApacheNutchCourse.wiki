@@ -269,6 +269,18 @@ org.apache.gora.avro.store.AvroStore
 org.apache.gora.avro.store.DataFileAvroStore
 ```
 
+- *Define `plugin` folder location in `nutch-site.xml` in `$NUTCH_HOME/out/production/{project-name}`*. Example
+
+```
+<property>
+    <name>plugin.folders</name>
+    <value>your/plugin/folder</value>
+    <description>Directories where nutch plugins are located.  Each
+      element may be a relative or absolute path.  If absolute, it is used
+      as is.  If relative, it is searched for on the classpath.</description>
+  </property>
+```
+
 ### References
 
 - [Nutch Wiki](http://wiki.apache.org/nutch/#Tutorials)
