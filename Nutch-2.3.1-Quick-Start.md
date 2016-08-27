@@ -285,7 +285,7 @@ org.apache.gora.avro.store.DataFileAvroStore
 
 - **All your hostname must define with a ip address**
 
-- *If some dependencies cannot be downloaded from `maven repositories` you have to download and import manually to `$NUTCH_HOME/build/lib/` directory
+- *If some dependencies cannot be downloaded from `maven repositories` you have to download and import manually to `$NUTCH_HOME/build/lib/` directory*
 
 ### References
 
