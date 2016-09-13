@@ -287,6 +287,8 @@ org.apache.gora.avro.store.DataFileAvroStore
 
 - *If some dependencies cannot be downloaded from `maven repositories` you have to download and import manually to `$NUTCH_HOME/build/lib/` directory*
 
+- *If some of your plugin are not running exactly, first check your config file `nutch-site.xml` --> all `build.xml` files*
+
 ### References
 
 - [Nutch Wiki](http://wiki.apache.org/nutch/#Tutorials)
